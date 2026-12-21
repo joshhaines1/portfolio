@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/* Tailwind's default colours are removed so only the identity's colours can be used. */
+@theme {
+  --color-*: initial;
+  --color-charcoal: #18181a;
+  --color-ivory: #f3e7cc;
+  --color-champagne: #ccb183;
+  --color-bronze: #7f6238;
+}
+
+/* These follow the surface they sit on, see .surface-dark and .surface-ivory. */
+@theme inline {
+  --color-muted: var(--muted);
+  --color-emphasis: var(--emphasis);
+  --color-line: var(--line);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 4.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--emphasis);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-charcoal);
+  }
+}
+
+@layer components {
+  .surface-dark {
+    --muted: #a89c88; /* warm taupe */
+    --emphasis: var(--color-champagne);
+    --line: #4a4033; /* shaded bronze */
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+
+  .surface-ivory {
+    --muted: #66594a; /* deep taupe */
+    --emphasis: var(--color-bronze);
+    --line: #c5b396; /* pale taupe */
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+  }
+
+  /* Slanted section edges from the wireframe. */
+  .band-intro {
+    clip-path: polygon(0 0, 100% 3rem, 100% 100%, 50% calc(100% - 4rem), 0 calc(100% - 1rem));
+  }
+
+  .band-projects {
+    clip-path: polygon(0 0, 100% 3rem, 100% calc(100% - 6rem), 0 100%);
+  }
+
+  /* Framed box: a thin rule, nearly square corners. */
+  .tile {
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 2rem;
+  }
+
+  /* One-time entrance for the top section. CSS only, so it runs before any script. */
+  .enter {
+    animation: enter 450ms var(--ease-out-strong) backwards;
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  /* Form result message. */
+  .appear {
+    display: block;
+    transition:
+      opacity 200ms var(--ease-out-strong),
+      transform 200ms var(--ease-out-strong);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  /* Reduced motion keeps the fade and drops the movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .enter {
+      animation: fade 200ms ease backwards;
+    }
+
+    .appear {
+      transition-property: opacity;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media print {
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 2rem;
+    border-radius: 999px;
+    background: var(--color-champagne);
+    color: var(--color-charcoal);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      transform 140ms var(--ease-out-strong);
+  }
+
+  .button:active {
+    transform: scale(0.97);
+  }
+
+  .button:disabled {
+    cursor: progress;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--muted);
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color 160ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button:active {
+      transform: none;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover:not(:disabled) {
+      background: var(--color-ivory);
+    }
+
+    .link:hover {
+      text-decoration-color: var(--emphasis);
+    }
+  }
+}
