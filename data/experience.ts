@@ -4,7 +4,7 @@ export const experience = [
     title: "Software Engineer, AI Trainer",
     type: "Freelance, remote",
     dates: "October 2026 – Present",
-    logo: null,
+    logo: "/images/logos/dataannotation.png",
     summary:
       "Develop and evaluate coding solutions for advanced AI models, focusing on code quality, accuracy, efficiency, and maintainability.",
     points: [
