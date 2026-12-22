@@ -38,7 +38,7 @@ export default function Work() {
         </h2>
 
         <div>
-          <h3 className={headingClass}>Work Experience</h3>
+          <h3 data-lines className={headingClass}><span className="block">Work Experience</span></h3>
           <ol className="mt-8 space-y-4">
             {experience.map((job) => (
               <Entry
@@ -71,7 +71,7 @@ export default function Work() {
         </div>
 
         <div>
-          <h3 className={headingClass}>Education</h3>
+          <h3 data-lines className={headingClass}><span className="block">Education</span></h3>
           <ol className="mt-8">
             <Entry
               name={education.school}

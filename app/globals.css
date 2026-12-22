@@ -4,7 +4,7 @@
 @theme {
   --color-*: initial;
   --color-charcoal: #18181a;
-  --color-ivory: #f3e7cc;
+  --color-ivory: #fffcf5;
   --color-champagne: #ccb183;
   --color-bronze: #7f6238;
 }
@@ -17,6 +17,7 @@
   --font-sans: var(--font-archivo), system-ui, sans-serif;
   --font-serif: var(--font-instrument), Georgia, serif;
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
@@ -89,6 +90,13 @@
     clip-path: polygon(0 0, 100% 3rem, 100% calc(100% - 6rem), 0 100%);
   }
 
+  /* Stacked layout only: fade out the cropped shirt. From md up the next section covers the edge. */
+  @media (width < 48rem) {
+    .photo-crop {
+      mask-image: linear-gradient(to bottom, #000 78%, transparent);
+    }
+  }
+
   /* Framed box: a thin rule, nearly square corners. */
   .tile {
     border: 1px solid var(--line);
@@ -101,11 +109,101 @@
     animation: enter 450ms var(--ease-out-strong) backwards;
   }
 
+  .enter-letter {
+    --enter-y: 35%;
+    animation-duration: 700ms;
+  }
+
+  .enter-photo {
+    --enter-y: 32px;
+    animation-duration: 900ms;
+    animation-delay: 120ms;
+  }
+
   @keyframes enter {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(var(--enter-y, 16px));
     }
+  }
+
+  /* Scroll reveals. ScrollReveal.tsx sets data-motion; the browser runs the transitions. */
+  [data-lines] {
+    /* A mask with room for descenders that takes up no extra space. */
+    overflow-y: clip;
+    padding-bottom: 0.18em;
+    margin-bottom: -0.18em;
+  }
+
+  [data-reveal][data-motion="waiting"] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  [data-lines][data-motion="waiting"] > * {
+    transform: translateY(110%);
+  }
+
+  [data-reveal][data-motion="shown"] {
+    transition:
+      opacity 600ms var(--ease-out-strong) var(--reveal-delay, 0ms),
+      transform 600ms var(--ease-out-strong) var(--reveal-delay, 0ms);
+  }
+
+  [data-lines][data-motion="shown"] > * {
+    transition: transform 800ms var(--ease-out-strong);
+  }
+
+  /* Keeps each changing number from re-laying out the page. */
+  [data-count] {
+    contain: content;
+  }
+
+  /* The hero drifts slower than the page. Tied to scroll by the browser itself, so it can't lag
+     behind; browsers without scroll timelines just scroll normally. */
+  @supports (animation-timeline: view()) {
+    @media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+      .hero {
+        view-timeline: --hero block;
+      }
+
+      .hero-drift,
+      .hero-drift-name {
+        animation: drift linear both;
+        animation-timeline: --hero;
+        animation-range: exit-crossing 0% exit-crossing 100%;
+      }
+
+      .hero-drift {
+        --drift: 70px;
+      }
+
+      .hero-drift-name {
+        --drift: 50px;
+      }
+    }
+  }
+
+  @keyframes drift {
+    to {
+      transform: translateY(var(--drift));
+    }
+  }
+
+  /* One underline that slides to the current section. Header.tsx sets its transform. */
+  .nav-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    background: var(--emphasis);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .nav-indicator[data-ready] {
+    transition: transform 300ms var(--ease-in-out-strong);
   }
 
   /* Form result message. */
@@ -127,6 +225,10 @@
       animation: fade 200ms ease backwards;
     }
 
+    .nav-indicator[data-ready] {
+      transition: none;
+    }
+
     .appear {
       transition-property: opacity;
     }
@@ -141,6 +243,10 @@
   @media print {
     [data-reveal] {
       opacity: 1 !important;
+      transform: none !important;
+    }
+
+    [data-lines] > * {
       transform: none !important;
     }
   }

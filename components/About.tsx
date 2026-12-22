@@ -5,9 +5,7 @@ export default function About() {
     <div className="surface-ivory band-intro relative z-[2] -mt-10 px-5 pb-40 pt-36 sm:px-8">
       <section id="about" aria-labelledby="about-title" className="mx-auto max-w-5xl">
         <div className="grid gap-10 md:grid-cols-[2fr_3fr] md:gap-16">
-          <h2 id="about-title" className="font-serif text-5xl leading-[1.02] md:text-6xl">
-            Let me <em className="text-emphasis">introduce</em> myself.
-          </h2>
+          <h2 data-lines id="about-title" className="font-serif text-5xl leading-[1.02] md:text-6xl"><span className="block">Let me <em className="text-emphasis">introduce</em> myself.</span></h2>
           <div className="max-w-[58ch] space-y-5 text-lg leading-relaxed">
             <p>
               I&apos;m a software engineering student at Wisconsin Lutheran College with professional
@@ -31,7 +29,7 @@ export default function About() {
           <h3 className="sr-only">Skills</h3>
           <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {skillGroups.map((group) => (
-              <div key={group.name} className="border-t border-line pt-4">
+              <div key={group.name} data-reveal className="border-t border-line pt-4">
                 <dt className="font-serif text-2xl leading-tight">{group.name}</dt>
                 <dd className="mt-3 text-[0.9375rem] text-muted">{group.skills.join(", ")}</dd>
               </div>

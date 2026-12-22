@@ -7,9 +7,7 @@ export default function Contact() {
     <div className="px-5 pt-16 sm:px-8">
       <section id="contact" aria-labelledby="contact-title" className="mx-auto grid max-w-5xl gap-14 md:grid-cols-[2fr_3fr] md:gap-16">
         <div>
-          <h2 id="contact-title" className="font-serif text-5xl leading-[1.02] md:text-6xl">
-            I&apos;d Love To <em className="text-emphasis">Hear From You.</em>
-          </h2>
+          <h2 data-lines id="contact-title" className="font-serif text-5xl leading-[1.02] md:text-6xl"><span className="block">I&apos;d Love To <em className="text-emphasis">Hear From You.</em></span></h2>
           <p className="mt-6 text-lg text-muted">
             Whether it&apos;s a question, an opportunity, or you just want to chat, send me a message!
             I am always looking to connect!
@@ -30,16 +28,8 @@ export default function Contact() {
             <div>
               <dt className="text-muted">Connect with me</dt>
               <dd>
-                <a href="https://www.linkedin.com/in/josh-haines/" className={linkClass}>
+                <a href="https://www.linkedin.com/in/josh-haines/" target="_blank" rel="noopener noreferrer" className={linkClass}>
                   LinkedIn
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-muted">Call me at</dt>
-              <dd>
-                <a href="tel:+12627208203" className={linkClass}>
-                  262-720-8203
                 </a>
               </dd>
             </div>
